@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvskill"
+version = "0.0.1"
+description = "KV-SkillOpt: trainable prefill-state skill artifacts (compress + RL)"
+requires-python = ">=3.12"
+# Versions are pinned by the env that installs us (envs/main mirrors cartridges,
+# envs/compact mirrors compaction); we only declare what we import.
+dependencies = ["torch", "transformers", "safetensors", "numpy"]
+
+[tool.setuptools.packages.find]
+include = ["kvskill*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: needs a CUDA device",
+    "model: needs the real backbone weights downloaded",
+]

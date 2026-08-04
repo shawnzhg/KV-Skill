@@ -1,0 +1,42 @@
+# ---- Training artifacts and experiment outputs (large; regenerate with the entry points under scripts/) ----
+outputs/
+runs/
+*.safetensors
+*.pt
+*.ckpt
+
+# ---- Dataset contents (rematerialize with scripts/data/*.py and materialize_docvqa.py) ----
+/data/
+kvskill-registration/data/
+
+# ---- Clones of the opposing baselines (each its own separate repository) ----
+/SkillOpt/
+/SoftSkill/
+/cartridges/
+/third_party/
+
+# ---- Your own filled-in environment variable file (template is env.sh.example) ----
+env.sh
+.env
+*.env
+.env.*
+
+# ---- Slurm / logs ----
+slurm/logs/
+*.out
+*.err
+*.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.venv/
+
+# ---- Editor / OS ----
+.DS_Store
+*.swp

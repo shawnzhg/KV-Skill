@@ -1,0 +1,27 @@
+# KV-Skill — vLLM rollout-server environment (the "serve" environment).
+#
+# GRPO (Group Relative Policy Optimization) needs many sampled rollouts per
+# step, so rollout is served by vLLM rather than by the learner's own
+# `model.generate`. The residual-stream injection is carried into vLLM by a
+# single patch (`kvskill/vllm_patch.py`) plus the worker extension and operator
+# server under `kvskill/vllm_inject/`.
+#
+#   python -m kvskill.vllm_server         # serve base + theta
+#   python -m kvskill.vllm_inject.op_server
+#
+# This environment must be SEPARATE from requirements-train.txt. vLLM 0.24
+# pins PyTorch 2.11.0 while the learner runs on 2.8.0; one shared environment
+# breaks whichever side loses the pin.
+#
+# Python 3.12. Install with:  pip install -r requirements-serve.txt
+
+vllm==0.24.0
+torch==2.11.0
+transformers==5.13.0
+safetensors==0.8.0
+numpy==2.3.5
+triton==3.6.0
+
+# pytest lives here too, because this environment is the one that can import
+# both `transformers` 5.13 and the package under test.
+pytest==9.1.1

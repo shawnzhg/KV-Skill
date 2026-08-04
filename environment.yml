@@ -1,0 +1,67 @@
+# KV-Skill — conda specification for the learner / evaluation environment.
+#
+# This is the conda equivalent of requirements-train.txt: the environment that
+# holds the frozen base model in HuggingFace transformers and runs the GRPO
+# (Group Relative Policy Optimization) learner, the correctness gates, and the
+# offline evaluation entry points. It is also the environment for the
+# kvskill-registration line.
+#
+#   conda env create -f environment.yml
+#   conda activate kvskill
+#   pip install -e kvskill/
+#   pip install -e kvskill-registration/
+#
+# Three environments, deliberately separate — do NOT merge them:
+#
+#   1. this one (kvskill)   torch 2.8.0   learner + evaluation + registration
+#   2. requirements-serve   torch 2.11.0  vLLM 0.24 rollout server
+#   3. requirements-alfworld  Python 3.10  ALFWorld simulator
+#
+#   (1) and (2) pin different PyTorch versions and break each other if merged;
+#   (3) needs an older interpreter than the other two. The processes talk over
+#   HTTP, so they never need to share an environment.
+#
+# For the multimodal DocVQA cell, add the overlay after creating this env:
+#   pip install -r requirements-docvqa.txt
+
+name: kvskill
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # --- core ---
+      - torch==2.8.0
+      - transformers==5.13.0
+      - tokenizers==0.22.2
+      - accelerate==1.14.0
+      - safetensors==0.8.0
+      - huggingface_hub==1.22.0
+      - hf_xet==1.5.1
+      - numpy==2.5.1
+
+      # --- data handling ---
+      - pandas==3.0.3
+      - pyyaml==6.0.3
+      - regex==2026.6.28
+      # openpyxl is required by the SpreadsheetBench cell: its verifier opens
+      # the produced workbook and compares cells.
+      - openpyxl==3.1.5
+      - et_xmlfile==2.0.0
+
+      # --- HTTP client, used to talk to the vLLM rollout server over its
+      #     OpenAI-compatible endpoint ---
+      - httpx==0.28.1
+      - openai==2.44.0
+
+      # --- CLI / progress ---
+      - tqdm==4.68.4
+      - rich==15.0.0
+      - typer==0.26.8
+      - click==8.4.2
+
+      # --- testing ---
+      - pytest==9.1.1

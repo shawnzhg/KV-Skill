@@ -1,0 +1,42 @@
+# Stage-2: use the learned SearchQA skill via SFT on Qwen3.5-4B.
+backbone:
+  model_name: Qwen/Qwen3.5-4B
+  dtype: bfloat16
+  device: cuda
+
+skill:
+  depths: [0.25, 0.5, 0.75, 1.0]
+  d_s: 0
+
+interface:
+  gate_bias_init: -2.0
+  gain_init: 0.0
+  read_fp32: true
+
+task:
+  name: searchqa
+  data_dir: ${KVSKILL_REGISTRATION_ROOT}/../KV_skill/data/searchqa_split
+  skill_md: ${KVSKILL_REGISTRATION_ROOT}/../SkillOpt/ckpt/searchqa/gpt5.5_skill.md
+  max_skill_tokens: 512
+  n_distractors: 12
+  n_eval_distractors: 8
+  distractor_path: data/skills_dolly.json
+  max_context_chars: 6000
+  eval_items: 120
+  eval_hard_skill: true   # report the skill-text-in-prompt upper bound + recovery ratio
+
+train:
+  steps: 1500
+  lr: 0.0005
+  weight_decay: 0.0001
+  batch_skills: 4
+  contrastive_weight: 0.0    # NO identity-engineering: let held-out wrong-skill test genuine skill-reading
+  contrastive_margin: 1.0
+  mag_weight: 0.3
+  gen_max_new_tokens: 64
+  eval_every: 100
+  log_every: 25
+  patience: 5
+  seed: 0
+  out_dir: outputs/searchqa_sft
+  max_new_tokens: 64

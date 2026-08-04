@@ -1,0 +1,51 @@
+# KV-Skill — learner / evaluation environment (the "train" environment).
+#
+# This is the environment that holds the frozen base model in HuggingFace
+# transformers and runs the GRPO (Group Relative Policy Optimization) learner,
+# the correctness gates, and the offline evaluation entry points.
+#
+#   python -m kvskill.init_theta      # build the V=0 identity carrier
+#   python -m kvskill.gates           # correctness gates
+#   python -m kvskill.grpo            # the learner
+#
+# It is ALSO the environment for the kvskill-registration line.
+#
+# It must stay SEPARATE from the vLLM serving environment
+# (requirements-serve.txt). The two pin different PyTorch versions — 2.8.0 here
+# versus 2.11.0 there — and installing them together silently breaks one side.
+#
+# Python 3.12 (3.12.13 is what the reported numbers were produced on).
+# Install with:  pip install -r requirements-train.txt
+
+# --- core ---
+torch==2.8.0
+transformers==5.13.0
+tokenizers==0.22.2
+accelerate==1.14.0
+safetensors==0.8.0
+huggingface_hub==1.22.0
+hf_xet==1.5.1
+numpy==2.5.1
+
+# --- data handling ---
+pandas==3.0.3
+pyyaml==6.0.3
+regex==2026.6.28
+# openpyxl is required by the SpreadsheetBench cell: its verifier opens the
+# produced workbook and compares cells.
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+
+# --- HTTP client, used to talk to the vLLM rollout server over its OpenAI-
+#     compatible endpoint (the learner and the server are separate processes) ---
+httpx==0.28.1
+openai==2.44.0
+
+# --- CLI / progress ---
+tqdm==4.68.4
+rich==15.0.0
+typer==0.26.8
+click==8.4.2
+
+# --- testing (not needed to run experiments, needed to run tests/) ---
+pytest==9.1.1

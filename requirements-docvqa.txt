@@ -1,0 +1,16 @@
+# KV-Skill — DocVQA overlay.
+#
+# DocVQA is the multimodal cell: the document image goes into the model and the
+# metric is ANLS (Average Normalized Levenshtein Similarity). It needs image
+# handling on top of the learner environment, and it only runs on a backbone
+# that has a vision tower.
+#
+# Install ON TOP of requirements-train.txt, into the same environment:
+#   pip install -r requirements-train.txt -r requirements-docvqa.txt
+#
+# Then materialize the split before running anything:
+#   python scripts/materialize_docvqa.py
+
+pillow==12.3.0
+torchvision==0.23.0
+pyarrow==25.0.0
