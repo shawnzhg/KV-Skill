@@ -1,7 +1,10 @@
 # KV-Skill
 
+[![arXiv](https://img.shields.io/badge/arXiv-2608.05475-b31b1b.svg)](https://arxiv.org/abs/2608.05475)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
+
+Code for **[KV-Skill: Forging Expertise in the Model's Native Language](https://arxiv.org/abs/2608.05475)**.
 
 KV-Skill turns a task skill into an **external factorized operator** that a frozen
 language model reads through a lightweight interface. The skill becomes a fixed-size
@@ -100,6 +103,18 @@ python -m pytest kvskill/tests kvskill-registration/tests
 ```
 
 The GPU-dependent tests skip themselves when no device is visible.
+
+## Citation
+
+```bibtex
+@article{han2026kvskill,
+  title   = {KV-Skill: Forging Expertise in the Model's Native Language},
+  author  = {Han, Zhaowei and Zhang, Xiang and Han, Bing and
+             Liu, Kai and Hu, Danqi and Liu, Jie},
+  journal = {arXiv preprint arXiv:2608.05475},
+  year    = {2026}
+}
+```
 
 ## License
 
