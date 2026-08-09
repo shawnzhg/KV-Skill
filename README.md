@@ -110,12 +110,14 @@ The GPU-dependent tests skip themselves when no device is visible.
 ## Citation
 
 ```bibtex
-@article{han2026kvskill,
-  title   = {KV-Skill: Forging Expertise in the Model's Native Language},
-  author  = {Han, Zhaowei and Zhang, Xiang and Han, Bing and
-             Liu, Kai and Hu, Danqi and Liu, Jie},
-  journal = {arXiv preprint arXiv:2608.05475},
-  year    = {2026}
+@misc{han2026kvskillforgingexpertisemodels,
+      title={KV-Skill: Forging Expertise in the Model's Native Language},
+      author={Zhaowei Han and Xiang Zhang and Bing Han and Kai Liu and Danqi Hu and Jie Liu},
+      year={2026},
+      eprint={2608.05475},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2608.05475},
 }
 ```
 
