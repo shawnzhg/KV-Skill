@@ -6,6 +6,9 @@
 
 Code for **[KV-Skill: Forging Expertise in the Model's Native Language](https://arxiv.org/abs/2608.05475)**.
 
+Zhaowei Han†, Xiang Zhang†, Bing Han, Kai Liu, Danqi Hu, Jie Liu — University of Michigan, Ann Arbor  
+<sub>† Equal contribution.</sub>
+
 KV-Skill turns a task skill into an **external factorized operator** that a frozen
 language model reads through a lightweight interface. The skill becomes a fixed-size
 carrier θ injected onto the residual stream: it adds no positions to the prompt, and it
