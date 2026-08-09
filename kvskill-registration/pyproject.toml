@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,15 @@ name = "kvskill-registration"
 version = "0.1.0"
 description = "KV-Skill registration — training-free conversion of a text skill into a derived residual-stream operator, made readable by a shared per-model interface"
 requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    {name = "Zhaowei Han"},
+    {name = "Xiang Zhang"},
+    {name = "Bing Han"},
+    {name = "Kai Liu"},
+    {name = "Danqi Hu"},
+    {name = "Jie Liu"},
+]
 dependencies = [
     "torch>=2.8",
     "transformers>=5.13",

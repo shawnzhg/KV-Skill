@@ -1,12 +1,21 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "kvskill"
 version = "0.0.1"
-description = "KV-SkillOpt: trainable prefill-state skill artifacts (compress + RL)"
+description = "KV-Skill: a compact latent operator learned from task outcomes with GRPO"
 requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    {name = "Zhaowei Han"},
+    {name = "Xiang Zhang"},
+    {name = "Bing Han"},
+    {name = "Kai Liu"},
+    {name = "Danqi Hu"},
+    {name = "Jie Liu"},
+]
 # Versions are pinned by the env that installs us (envs/main mirrors cartridges,
 # envs/compact mirrors compaction); we only declare what we import.
 dependencies = ["torch", "transformers", "safetensors", "numpy"]
